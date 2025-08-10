@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bat Ball Stump Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+        <h1>Bat Ball Stump Game!</h1>
+        <button id="batBtn">Bat</button>
+        <button id="ballBtn">Ball</button>
+        <button id="stumpBtn">Stump</button>
+        <button id="restartBtn">Restart</button>
+        <h3 id="score">Wins: 0, Losses: 0, Ties: 0</h3>
+    </div>
+    <script>
+        let wins = 0;
+        let losses = 0;
+        let ties = 0;
+
+        function playGame(userChoice) {
+            let userChoiceMsg = `You have chosen ${userChoice}`;
+            let randomNumber = Math.random() * 3;
+            let computerChoice;
+            if (randomNumber <= 1) {
+                computerChoice = 'Bat';
+            } else if (randomNumber <= 2) {
+                computerChoice = 'Ball';
+            } else {
+                computerChoice = 'Stump';
+            }
+            let computerChoiceMsg = `Computer choice is ${computerChoice}`;
+            let resultmsg;
+            if (userChoice === computerChoice) {
+                resultmsg = "It's a tie.";
+                ties++;
+            } else if (
+                (userChoice === 'Bat' && computerChoice === 'Ball') ||
+                (userChoice === 'Ball' && computerChoice === 'Stump') ||
+                (userChoice === 'Stump' && computerChoice === 'Bat')
+            ) {
+                resultmsg = 'You won!';
+                wins++;
+            } else {
+                resultmsg = 'Computer won.';
+                losses++;
+            }
+            document.getElementById('score').innerHTML = `Wins: ${wins}, Losses: ${losses}, Ties: ${ties}`;
+            alert(`${userChoiceMsg}\n${computerChoiceMsg}\n${resultmsg}`);
+        }
+
+        function restartGame() {
+            wins = 0;
+            losses = 0;
+            ties = 0;
+            document.getElementById('score').innerHTML = `Wins: ${wins}, Losses: ${losses}, Ties: ${ties}`;
+        }
+
+        document.getElementById('batBtn').addEventListener('click', () => playGame('Bat'));
+        document.getElementById('ballBtn').addEventListener('click', () => playGame('Ball'));
+        document.getElementById('stumpBtn').addEventListener('click', () => playGame('Stump'));
+        document.getElementById('restartBtn').addEventListener('click', restartGame);
+    </script>
+</body>
